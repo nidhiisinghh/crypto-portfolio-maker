@@ -13,209 +13,179 @@ A modern web application for tracking cryptocurrency and stock market prices wit
 
 ## Tech Stack
 
-- **Frontend**: React (Vite), Plotly.js, Firebase
-- **Backend**: Node.js, Express
-- **APIs**: CoinGecko API (cryptocurrency), Alpha Vantage API (stocks)
-- **Database**: Firebase Firestore
+#+ Crypto & Stock Market Tracker
+
+A modern web application for tracking cryptocurrency and stock market prices with interactive charts, portfolio management, and a polished dark UI.
+
+---
+
+## Quick links
+- Frontend: `frontend/`
+- Backend: `backend/`
+- Docs: `API_SETUP.md`, `FIREBASE_SETUP.md`, `FIREBASE_PROFILES_SETUP.md`, `TROUBLESHOOTING.md`
+
+---
+
+## Features
+
+- Cryptocurrency tracking (CoinGecko) and stock tracking (Alpha Vantage / Finnhub)
+- Historical charts with moving averages
+- Portfolio management stored in Firebase Firestore
+- Inline quick-add with automatic price quick-fill
+- Improved UI: centralized theme variables, consistent card/form styles
+- Inline error handling (no intrusive alert popups)
+
+---
+
+## Tech stack
+
+- Frontend: React (Vite), plain CSS per component, Plotly (charts)
+- Backend: Node.js + Express (proxying 3rd-party APIs)
+- Database: Firebase Firestore (profiles + portfolio)
+- APIs: CoinGecko (crypto), Alpha Vantage / Finnhub / NewsAPI (optional)
+
+---
 
 ## Prerequisites
 
-- Node.js (v14 or higher)
-- npm or yarn
-- Firebase account
-- Alpha Vantage API key (free tier available)
+- Node.js (v16+ recommended)
+- npm (or yarn)
+- Firebase project with Firestore enabled
+- (Optional) API keys: `ALPHA_VANTAGE_API_KEY`, `FINNHUB_API_KEY`, `NEWSAPI_KEY`
 
-## Setup Instructions
+---
 
-### 1. Clone and Install Dependencies
+## Setup — Local development
 
-```bash
-# Install backend dependencies
-cd backend
-npm install
-
-# Install frontend dependencies
-cd ../frontend
-npm install
-```
-
-### 2. Firebase Setup
-
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Create a new project
-3. Enable Firestore Database
-4. Go to Project Settings > General
-5. Copy your Firebase configuration values
-
-### 3. Alpha Vantage API Key
-
-1. Go to [Alpha Vantage](https://www.alphavantage.co/support/#api-key)
-2. Get your free API key
-3. Note: Free tier has rate limits (5 API calls per minute)
-
-### 4. Environment Variables
-
-#### Backend (.env)
-
-Create a `.env` file in the `backend` directory:
-
-```env
-PORT=5001
-ALPHA_VANTAGE_API_KEY=your_alpha_vantage_api_key_here
-```
-
-**Note:** Port 5000 is often used by macOS system services (like ControlCenter), so we use port 5001 to avoid conflicts.
-
-#### Frontend (.env)
-
-Create a `.env` file in the `frontend` directory:
-
-```env
-VITE_FIREBASE_API_KEY=your_firebase_api_key
-VITE_FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
-VITE_FIREBASE_PROJECT_ID=your_firebase_project_id
-VITE_FIREBASE_STORAGE_BUCKET=your_firebase_storage_bucket
-VITE_FIREBASE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
-VITE_FIREBASE_APP_ID=your_firebase_app_id
-VITE_API_URL=http://localhost:5001
-```
-
-### 5. Enable Firebase Authentication
-
-1. In Firebase Console, go to **Build** > **Authentication**
-2. Click **Get Started**
-3. Enable **Email/Password** provider
-4. Click **Save**
-
-### 6. Firebase Firestore Rules
-
-In Firebase Console, go to Firestore Database > Rules and set:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /portfolio/{document=**} {
-      // Users can only read/write their own portfolio
-      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
-      // Users can create new portfolio entries with their own userId
-      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
-    }
-  }
-}
-```
-
-### 7. Create Firestore Index
-
-1. Go to **Firestore Database** > **Indexes**
-2. Click **Create Index**
-3. Collection: `portfolio`
-4. Fields to index:
-   - `userId` (Ascending)
-   - `addedAt` (Descending)
-5. Click **Create**
-
-**Note**: The index is required for the portfolio query that filters by userId and orders by addedAt.
-
-### 8. Run the Application
-
-#### Start Backend Server
+1. Clone the repo and open the project root:
 
 ```bash
-cd backend
-npm start
-# or for development with auto-reload
-npm run dev
+cd /Users/nidhisingh/Desktop/crypts\&stocks
 ```
 
-The backend will run on `http://localhost:5001` (Note: Port 5000 is often used by macOS system services, so we use 5001)
+2. Install dependencies
 
-#### Start Frontend
+```bash
+# backend
+cd backend && npm install
+
+# frontend
+cd ../frontend && npm install
+```
+
+Note for Apple Silicon users: if you hit native dependency / rollup errors, remove `node_modules` and lockfiles then reinstall:
 
 ```bash
 cd frontend
-npm run dev
+rm -rf node_modules package-lock.json
+npm install
 ```
 
-The frontend will run on `http://localhost:3000`
+3. Environment variables
 
-## Project Structure
+- Backend: create `backend/.env` and add at minimum:
 
-```
-hackathom/
-├── backend/
-│   ├── server.js          # Express server with API routes
-│   ├── package.json
-│   └── .env               # Backend environment variables
-├── frontend/
-│   ├── index.html                   # Vite entry HTML
-│   ├── vite.config.js               # Vite configuration
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── MarketSelector.jsx   # Market type and asset selection
-│   │   │   ├── PriceTicker.jsx      # Real-time price display
-│   │   │   ├── ChartPanel.jsx       # Plotly.js charts with MAs
-│   │   │   └── PortfolioPanel.jsx   # Portfolio management
-│   │   ├── App.jsx                  # Main app component
-│   │   ├── App.css                  # App styles
-│   │   ├── firebase.jsx             # Firebase configuration
-│   │   ├── main.jsx                 # React entry point
-│   │   └── index.css                # Global styles
-│   ├── package.json
-│   └── .env                         # Frontend environment variables
-└── README.md
+```ini
+PORT=5001
+ALPHA_VANTAGE_API_KEY=your_alpha_vantage_key
+# Optional for news/stock: FINNHUB_API_KEY=your_finnhub_key
+# Optional: NEWSAPI_KEY=your_newsapi_key
 ```
 
-## API Endpoints
+- Frontend: create `frontend/.env` with your Firebase config + API URL:
 
-### Backend Routes
+```ini
+VITE_FIREBASE_API_KEY=...
+VITE_FIREBASE_AUTH_DOMAIN=...
+VITE_FIREBASE_PROJECT_ID=...
+VITE_FIREBASE_STORAGE_BUCKET=...
+VITE_FIREBASE_MESSAGING_SENDER_ID=...
+VITE_FIREBASE_APP_ID=...
+VITE_API_URL=http://localhost:5001
+```
 
-- `GET /api/crypto` - Get current cryptocurrency prices
-  - Query params: `ids` (comma-separated, e.g., "bitcoin,ethereum")
-  
-- `GET /api/crypto/history` - Get cryptocurrency historical data
-  - Query params: `id` (e.g., "bitcoin"), `days` (default: 90)
-  
-- `GET /api/stock` - Get current stock price
-  - Query params: `symbol` (e.g., "AAPL")
-  
-- `GET /api/stock/history` - Get stock historical data
-  - Query params: `symbol` (e.g., "AAPL")
+Important: do NOT commit `.env` files to Git.
 
-## Usage
+4. Start servers
 
-1. **Select Market Type**: Choose between Cryptocurrency or Stock Market
-2. **Select Asset**: Click on an asset to view its data
-3. **View Price**: See real-time price and 24h change
-4. **Analyze Chart**: View price history with moving averages
-5. **Manage Portfolio**: Add assets to your portfolio with purchase price and quantity
-6. **Track Growth**: Monitor your portfolio's total value and gain/loss
+```bash
+# backend (from project root)
+cd backend && npm run dev
 
-## Notes
+# frontend (in a new terminal)
+cd frontend && npm run dev
+```
 
-- CoinGecko API is free and doesn't require an API key
-- Alpha Vantage free tier has rate limits (5 calls/minute, 500 calls/day)
-- Portfolio data is stored in Firebase Firestore
-- Price data refreshes automatically every 30 seconds
+Frontend will typically run on `http://localhost:3000` (or the next available port such as `3001`). Backend runs on `http://localhost:5001`.
+
+---
+
+## Backend API (summary)
+
+- `GET /api/crypto?ids=bitcoin,ethereum` — current crypto prices (CoinGecko)
+- `GET /api/crypto/history?id=bitcoin&days=90` — crypto historical data
+- `GET /api/stock?symbol=AAPL` — current stock price
+- `GET /api/stock/history?symbol=AAPL&range=90` — stock historical data
+
+See `API_SETUP.md` for more details.
+
+---
+
+## Optional: News feed integration
+
+We recommend a backend proxy that aggregates CoinGecko status updates (crypto) and a news provider (Finnhub / NewsAPI) for stocks. Add these env vars if you want news:
+
+- `FINNHUB_API_KEY`
+- `NEWSAPI_KEY`
+
+You can implement a `/api/news?market=crypto&symbol=bitcoin` backend route that caches results (5–15 minutes) and returns normalized items for the frontend.
+
+---
+
+## UI & Styling notes
+
+- Theme variables are defined in `frontend/src/index.css` under `:root` (colors, radii, shadows).
+- Shared utilities: `.u-card`, `.u-form-input`, `.u-btn-primary` are available in `index.css`.
+- Recent improvements: removed browser `alert()` usage, sidebar fixed (z-index), replaced free-text asset inputs with dropdowns, added Quick Fill price behavior.
+
+---
+
+## Common tasks
+
+- Run frontend dev server: `cd frontend && npm run dev`
+- Run backend dev server: `cd backend && npm run dev`
+- Build frontend for production: `cd frontend && npm run build`
+
+If you accidentally commit secrets (e.g. `.env`), rotate keys and remove them from history using `git rm --cached` and force-push only when necessary.
+
+---
 
 ## Troubleshooting
 
-### Backend Issues
-- Ensure the backend server is running on port 5000
-- Check that your Alpha Vantage API key is valid
-- Verify CORS is enabled (already configured)
+- If Vite reports a native module error on macOS M1/M2: remove `node_modules` and `package-lock.json` and reinstall (see above).
+- If Firebase reads/writes fail: confirm Firestore rules, and that `VITE_FIREBASE_*` values are correct.
+- Check browser console and server logs for errors — recent troubleshooting notes are in `TROUBLESHOOTING.md`.
 
-### Frontend Issues
-- Ensure Firebase configuration is correct
-- Check that Firestore is enabled in Firebase Console
-- Verify the API URL in `.env` matches your backend URL
+---
 
-### Chart Not Loading
-- Check browser console for errors
-- Verify API endpoints are accessible
-- Ensure sufficient historical data is available
+## Contributing
 
-## License
+- Fork the repo, create a branch (e.g. `feature/news-panel`), make changes, and open a PR. Follow the code style in existing files.
+- Keep secrets out of git. Add `.env` to `.gitignore`.
 
-This project is open source and available for educational purposes.
+---
+
+## License & Attribution
+
+This project is provided for educational purposes.
+
+---
+
+If you'd like, I can also:
+
+- Add a `NewsPanel` component + backend proxy (fully wired) — I can implement that now.
+- Create a polished `CONTRIBUTING.md` and a minimal `CODE_OF_CONDUCT.md`.
+
+Enjoy — tell me what to implement next.
+5. **Manage Portfolio**: Add assets to your portfolio with purchase price and quantity
 
