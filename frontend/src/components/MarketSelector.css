@@ -1,0 +1,85 @@
+.market-selector {
+  min-height: 200px;
+  position: relative;
+  z-index: 1;
+}
+
+.market-type-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.market-type-btn {
+  flex: 1;
+  padding: 12px 20px;
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.market-type-btn:hover {
+  background: rgba(91, 143, 216, 0.2);
+  border-color: rgba(91, 143, 216, 0.5);
+}
+
+.market-type-btn.active {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 15px var(--accent-strong);
+}
+
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.asset-btn {
+  padding: 15px;
+  background: rgba(91, 143, 216, 0.06);
+  border: 1px solid rgba(91, 143, 216, 0.22);
+  border-radius: 12px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.asset-btn:hover {
+  background: rgba(91, 143, 216, 0.15);
+  border-color: rgba(91, 143, 216, 0.4);
+  transform: translateY(-2px);
+}
+
+.asset-btn.active {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 15px var(--accent-strong);
+}
+
+.asset-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.asset-symbol {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  font-weight: 400;
+}
+
+
+
+
+

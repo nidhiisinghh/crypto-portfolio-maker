@@ -1,0 +1,95 @@
+.App {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.App-header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.App-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+}
+
+.App-header .user-profile {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.App-container {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.App-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.App-sidebar {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 20px;
+  z-index: 10;
+}
+
+@media (max-width: 1200px) {
+  .App-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .App-sidebar {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .App-header .user-profile {
+    position: static;
+    margin-top: 15px;
+  }
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(25px);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow), 0 0 20px var(--accent-strong), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-strong), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border-color: var(--card-border);
+  background: var(--card-bg);
+}
+
+.card-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.3px;
+}
+

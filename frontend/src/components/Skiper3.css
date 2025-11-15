@@ -1,0 +1,33 @@
+.skiper-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: -1;
+}
+
+.skiper-container .bg-foreground\/20 {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.skiper-container .bg-foreground\/8 {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.skiper-container .bg-foreground\/8:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+}
+
+.skiper-container .bg-foreground\/8:active {
+  transform: scale(0.95);
+}
+
+.skiper-container .text-foreground\/8 {
+  color: rgba(255, 255, 255, 0.8);
+}
+

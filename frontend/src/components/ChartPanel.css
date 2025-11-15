@@ -1,0 +1,30 @@
+.chart-panel {
+  min-height: 600px;
+  z-index: 1;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), 0 0 20px var(--accent-strong), inset 0 1px 0 rgba(255,255,255,0.06) !important;
+  padding: 28px;
+}
+
+.chart-container {
+  width: 100%;
+  height: 500px;
+  margin-top: 10px;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 100px 0;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.error {
+  color: var(--danger);
+}
+
+
+
+
+
