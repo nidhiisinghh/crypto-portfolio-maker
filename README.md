@@ -10,6 +10,7 @@ A modern web application for tracking cryptocurrency and stock market prices wit
 - 💼 **Portfolio Management**: Create and manage a virtual portfolio stored in Firebase
 - 📱 **Modern UI**: Dark theme with glass-like cards and smooth animations
 - 🔄 **Real-time Updates**: Automatic price updates every 30 seconds
+- 📰 **Integrated News Feed**: Market-specific news (crypto/stocks)
 
 ## Tech Stack
 
@@ -131,17 +132,6 @@ See `API_SETUP.md` for more details.
 
 ---
 
-## Optional: News feed integration
-
-We recommend a backend proxy that aggregates CoinGecko status updates (crypto) and a news provider (Finnhub / NewsAPI) for stocks. Add these env vars if you want news:
-
-- `FINNHUB_API_KEY`
-- `NEWSAPI_KEY`
-
-You can implement a `/api/news?market=crypto&symbol=bitcoin` backend route that caches results (5–15 minutes) and returns normalized items for the frontend.
-
----
-
 ## UI & Styling notes
 
 - Theme variables are defined in `frontend/src/index.css` under `:root` (colors, radii, shadows).
@@ -173,19 +163,4 @@ If you accidentally commit secrets (e.g. `.env`), rotate keys and remove them fr
 - Fork the repo, create a branch (e.g. `feature/news-panel`), make changes, and open a PR. Follow the code style in existing files.
 - Keep secrets out of git. Add `.env` to `.gitignore`.
 
----
-
-## License & Attribution
-
-This project is provided for educational purposes.
-
----
-
-If you'd like, I can also:
-
-- Add a `NewsPanel` component + backend proxy (fully wired) — I can implement that now.
-- Create a polished `CONTRIBUTING.md` and a minimal `CODE_OF_CONDUCT.md`.
-
-Enjoy — tell me what to implement next.
-5. **Manage Portfolio**: Add assets to your portfolio with purchase price and quantity
 
