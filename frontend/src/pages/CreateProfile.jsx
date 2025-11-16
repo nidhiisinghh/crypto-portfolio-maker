@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { collection, addDoc } from 'firebase/firestore';
 import { db } from '../firebase.jsx';
 import axios from 'axios';
@@ -154,8 +154,11 @@ function CreateProfile() {
       />
       <div className="create-profile-container">
         <div className="create-profile-header">
-          <h1>Create New Profile</h1>
-        </div>
+            <h1>Create New Profile</h1>
+            <div className="header-actions">
+              <Link to="/" className="btn-cancel">🏠 Home</Link>
+            </div>
+          </div>
 
         <div className="card create-profile-card">
           <form onSubmit={handleSubmit} className="add-profile-form">

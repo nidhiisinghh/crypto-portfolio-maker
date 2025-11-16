@@ -8,9 +8,20 @@ import '../App.css';
 
 function Dashboard() {
   const [currentProfile, setCurrentProfile] = useState(null);
+  const [currentProfileName, setCurrentProfileName] = useState(null);
   const [marketType, setMarketType] = useState('crypto');
   const [selectedAsset, setSelectedAsset] = useState('bitcoin');
   const [priceData, setPriceData] = useState(null);
+
+  const handleProfilesChange = (profilesData) => {
+    // Find current profile name
+    if (currentProfile && profilesData) {
+      const profileData = profilesData.find(p => p.id === currentProfile);
+      if (profileData) {
+        setCurrentProfileName(profileData.name);
+      }
+    }
+  };
 
   const fetchPriceData = useCallback(async () => {
     try {
@@ -115,6 +126,7 @@ function Dashboard() {
       <Navbar 
         currentProfile={currentProfile}
         setCurrentProfile={setCurrentProfile}
+        onProfilesChange={handleProfilesChange}
       />
       
       <div className="App-container">
@@ -141,6 +153,7 @@ function Dashboard() {
         <div className="App-sidebar">
           <PortfolioPanel
             currentProfile={currentProfile}
+            currentProfileName={currentProfileName}
             marketType={marketType}
             selectedAsset={selectedAsset}
             priceData={priceData}

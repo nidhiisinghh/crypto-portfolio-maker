@@ -30,7 +30,7 @@ const STOCK_ASSETS = [
   { id: 'JNJ', name: 'Johnson & Johnson', symbol: 'JNJ' }
 ];
 
-function PortfolioPanel({ currentProfile, marketType, selectedAsset, priceData }) {
+function PortfolioPanel({ currentProfile, currentProfileName, marketType, selectedAsset, priceData }) {
   const [portfolio, setPortfolio] = useState([]);
   const [loading, setLoading] = useState(false);
   const [updatingValues, setUpdatingValues] = useState(false);
@@ -354,6 +354,7 @@ function PortfolioPanel({ currentProfile, marketType, selectedAsset, priceData }
         purchasePrice: purchasePrice,
         marketType: addForm.marketType,
         profileId: currentProfile,
+        profileName: currentProfileName,
         addedAt: new Date().toISOString()
       };
 

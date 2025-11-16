@@ -43,9 +43,10 @@
 .App-sidebar {
   display: flex;
   flex-direction: column;
+  gap: 20px;
+  height: auto;
   position: sticky;
   top: 20px;
-  z-index: 10;
 }
 
 @media (max-width: 1200px) {

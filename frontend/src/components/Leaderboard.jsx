@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { db } from '../firebase.jsx';
 import axios from 'axios';
@@ -230,6 +231,9 @@ function Leaderboard() {
         setCurrentProfile={setCurrentProfile}
       />
       <div className="App-container">
+        <div className="page-actions" style={{ marginBottom: '12px' }}>
+          <Link to="/" className="btn-cancel">🏠 Home</Link>
+        </div>
         {firebaseError && (
           <div className="firebase-error" style={{ gridColumn: '1 / -1' }}>
             ⚠️ {firebaseError}

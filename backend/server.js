@@ -9,6 +9,10 @@ const PORT = process.env.PORT || 5001;
 app.use(cors());
 app.use(express.json());
 
+const fs = require('fs');
+const path = require('path');
+const cron = require('node-cron');
+
 // Health check endpoint
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Server is running' });
@@ -126,6 +130,83 @@ app.get('/api/stock/history', async (req, res) => {
     console.error('Stock history API error:', error.message);
     res.status(500).json({ error: 'Failed to fetch stock history' });
   }
+});
+
+// Finnhub news caching
+const FINNHUB_BASE = 'https://finnhub.io/api/v1';
+const CACHE_PATH = path.join(__dirname, 'cachedNews.json');
+
+async function fetchAndCacheNews() {
+  if (!process.env.FINNHUB_KEY) {
+    throw new Error('FINNHUB_KEY not configured');
+  }
+
+  // Fetch crypto-specific and general news, then merge and dedupe
+  const categories = ['crypto', 'general'];
+  const all = [];
+
+  for (const cat of categories) {
+    try {
+      const resp = await axios.get(`${FINNHUB_BASE}/news`, {
+        params: {
+          category: cat,
+          token: process.env.FINNHUB_KEY
+        }
+      });
+      if (Array.isArray(resp.data)) {
+        all.push(...resp.data);
+      }
+    } catch (err) {
+      console.error(`Error fetching Finnhub ${cat} news:`, err.message);
+    }
+  }
+
+  // Dedupe by url
+  const seen = new Set();
+  const deduped = all
+    .filter(item => item && item.url)
+    .filter(item => {
+      if (seen.has(item.url)) return false;
+      seen.add(item.url);
+      return true;
+    })
+    .sort((a, b) => (b.datetime || 0) - (a.datetime || 0));
+
+  const payload = { fetchedAt: Date.now(), articles: deduped };
+  fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2), 'utf8');
+  return payload;
+}
+
+// Route to serve cached news; supports ?refresh=true to force fetch
+app.get('/api/news', async (req, res) => {
+  try {
+    const force = req.query.refresh === 'true';
+
+    if (force) {
+      const fresh = await fetchAndCacheNews();
+      return res.json(fresh);
+    }
+
+    if (fs.existsSync(CACHE_PATH)) {
+      const raw = fs.readFileSync(CACHE_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      return res.json(parsed);
+    }
+
+    // If no cache, fetch now
+    const fresh = await fetchAndCacheNews();
+    res.json(fresh);
+  } catch (err) {
+    console.error('News endpoint error:', err.message);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Schedule a daily job at 07:00 UTC to refresh news cache
+// Cron uses server's local timezone by default; this runs at 07:00 server time.
+cron.schedule('0 7 * * *', () => {
+  console.log('Running scheduled news fetch...');
+  fetchAndCacheNews().then(() => console.log('News cache updated')).catch(err => console.error('Scheduled fetch failed:', err.message));
 });
 
 app.listen(PORT, () => {

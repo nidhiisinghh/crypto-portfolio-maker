@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { collection, deleteDoc, doc, onSnapshot, query, orderBy, where, getDocs } from 'firebase/firestore';
 import { db } from '../firebase.jsx';
 import './Navbar.css';
-import AddProfile from './AddProfile.jsx';
+// AddProfile component is available as a standalone page at /create-profile
 
-function Navbar({ currentProfile, setCurrentProfile }) {
+function Navbar({ currentProfile, setCurrentProfile, onProfilesChange }) {
   const [profiles, setProfiles] = useState([]);
   const [firebaseError, setFirebaseError] = useState(null);
-  const [showAddProfile, setShowAddProfile] = useState(false);
+  
 
   // Real-time listener for profiles
   useEffect(() => {
@@ -30,6 +30,11 @@ function Navbar({ currentProfile, setCurrentProfile }) {
             profilesData.push({ id: doc.id, ...doc.data() });
           });
           setProfiles(profilesData);
+          
+          // Notify parent of profiles change
+          if (onProfilesChange) {
+            onProfilesChange(profilesData);
+          }
           
           // Check if current profile still exists
           if (currentProfile && !profilesData.find(p => p.id === currentProfile)) {
@@ -163,31 +168,28 @@ function Navbar({ currentProfile, setCurrentProfile }) {
 
         <div className="navbar-actions">
           <Link 
+            to="/news"
+            className="news-btn"
+            title="View market news"
+          >
+            📰 News
+          </Link>
+          <Link 
             to="/leaderboard"
             className="leaderboard-btn"
           >
             🏆 Leaderboard
           </Link>
-          <button
+          <Link
+            to="/create-profile"
             className="add-profile-btn"
-            onClick={() => setShowAddProfile((s) => !s)}
-            aria-expanded={showAddProfile}
-            aria-controls="add-profile-form"
           >
             + Add Profile
-          </button>
+          </Link>
         </div>
       </div>
 
-      {showAddProfile && (
-        <div id="add-profile-form">
-          <AddProfile
-            isOpen={showAddProfile}
-            onToggle={(v) => setShowAddProfile(!!v)}
-            onProfileAdded={() => setShowAddProfile(false)}
-          />
-        </div>
-      )}
+      {/* Add profile is available as a page at /create-profile */}
 
       {currentProfileData && (
         <div className="current-profile-info">

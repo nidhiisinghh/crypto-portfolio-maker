@@ -17,10 +17,11 @@
 
 .create-profile-header {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
   width: 100%;
+  gap: 12px;
 }
 
 .create-profile-header h1 {
@@ -31,6 +32,11 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin: 0;
+}
+
+.create-profile-header .header-actions {
+  display: flex;
+  align-items: center;
 }
 
 .back-button {
